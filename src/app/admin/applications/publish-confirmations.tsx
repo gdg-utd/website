@@ -1,5 +1,6 @@
 "use client";
 
+import { unstable_isUnrecognizedActionError } from "next/navigation";
 import { useActionState, useId, useState } from "react";
 import { useFormStatus } from "react-dom";
 import { ConfirmationDialog } from "@/components/confirmation-dialog";
@@ -11,14 +12,44 @@ import {
   reopenApplication,
 } from "./actions";
 
+function usePublishAction(publish: (formData: FormData) => Promise<void>) {
+  return useActionState(async (_needsReload: boolean, formData: FormData) => {
+    try {
+      await publish(formData);
+      return false;
+    } catch (error) {
+      if (!unstable_isUnrecognizedActionError(error)) throw error;
+      return true;
+    }
+  }, false);
+}
+
+function PublishReloadNotice() {
+  return (
+    <p className="auth-message auth-message-error" role="alert">
+      The site was updated while this tab was open. Reload the page and confirm the publish again.
+    </p>
+  );
+}
+
 function PublishSubmitButton({
   ready = true,
   idleLabel,
+  needsReload,
 }: {
   ready?: boolean;
   idleLabel: string;
+  needsReload: boolean;
 }) {
   const { pending } = useFormStatus();
+
+  if (needsReload) {
+    return (
+      <button type="button" className="confirmation-primary" onClick={() => window.location.reload()}>
+        Reload page
+      </button>
+    );
+  }
 
   return (
     <button className="confirmation-primary" disabled={!ready || pending}>
@@ -115,6 +146,7 @@ export function PublishApplicationDecisionButton({
   returnPosition?: string;
 }) {
   const [open, setOpen] = useState(false);
+  const [needsReload, formAction] = usePublishAction(publishApplicationDecision);
   const decisionLabel = decision === "accepted" ? "acceptance" : "not selected";
 
   return (
@@ -141,14 +173,16 @@ export function PublishApplicationDecisionButton({
             <button type="button" className="confirmation-cancel" onClick={() => setOpen(false)} autoFocus>
               Cancel
             </button>
-            <form action={publishApplicationDecision}>
+            <form action={formAction}>
               <input type="hidden" name="applicationId" value={applicationId} />
               <input type="hidden" name="returnPosition" value={returnPosition ?? ""} />
-              <PublishSubmitButton idleLabel="Publish decision" />
+              <PublishSubmitButton needsReload={needsReload} idleLabel="Publish decision" />
             </form>
           </>
         )}
-      />
+      >
+        {needsReload && <PublishReloadNotice />}
+      </ConfirmationDialog>
     </>
   );
 }
@@ -166,6 +200,7 @@ export function PublishOpeningDecisionsButton({
 }) {
   const [open, setOpen] = useState(false);
   const [confirmation, setConfirmation] = useState("");
+  const [needsReload, formAction] = usePublishAction(publishStagedDecisions);
   const matches = confirmation === confirmationPhrase;
 
   function close() {
@@ -201,10 +236,10 @@ export function PublishOpeningDecisionsButton({
             <button type="button" className="confirmation-cancel" onClick={close}>
               Cancel
             </button>
-            <form action={publishStagedDecisions}>
+            <form action={formAction}>
               <input type="hidden" name="openingSlug" value={openingSlug} />
               <input type="hidden" name="confirmation" value={confirmation} />
-              <PublishSubmitButton ready={matches} idleLabel={`Publish ${stagedCount} decision${stagedCount === 1 ? "" : "s"}`} />
+              <PublishSubmitButton needsReload={needsReload} ready={matches} idleLabel={`Publish ${stagedCount} decision${stagedCount === 1 ? "" : "s"}`} />
             </form>
           </>
         )}
@@ -219,6 +254,7 @@ export function PublishOpeningDecisionsButton({
             autoFocus
           />
         </label>
+        {needsReload && <PublishReloadNotice />}
       </ConfirmationDialog>
     </>
   );

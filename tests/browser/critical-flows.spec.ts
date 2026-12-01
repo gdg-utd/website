@@ -470,6 +470,48 @@ test('administrators review, stage, cancel confirmation, and publish decisions',
   expect(after.applications[0].published_decision).toBe('accepted');
 });
 
+test('bulk publishing from an outdated tab asks for a reload and a new confirmation', async ({page,request}) => {
+  await request.post(`${backend}/__reset`, {data: {
+    submitted: true,
+    events: [{id:1,application_id:1,event_type:'decision_staged',details:{decision:'accepted'},created_at:'2026-01-02T00:00:00Z'}],
+  }});
+  await login(page,'admin','/admin/applications');
+  await page.goto('/admin/applications?position=sprint-mentee');
+  const applicationsRoute = (url: URL) => url.pathname === '/admin/applications';
+  await page.route(applicationsRoute, async route => {
+    if (route.request().method() !== 'POST') {
+      await route.fallback();
+      return;
+    }
+    await route.fulfill({status:404,headers:{'x-nextjs-action-not-found':'1'}});
+  });
+
+  const openPublish = page.getByRole('button',{name:'Publish staged decisions 1'});
+  const dialog = page.getByRole('dialog',{name:'Publish decisions for SPRINT mentee?'});
+  const phrase = dialog.getByRole('textbox');
+  const publish = dialog.getByRole('button',{name:'Publish 1 decision',exact:true});
+  await openPublish.click();
+  await phrase.fill('PUBLISH SPRINT MENTEE');
+  await publish.click();
+  await expect(dialog.getByRole('alert')).toContainText('The site was updated while this tab was open.');
+  const before = await (await request.get(`${backend}/__state`)).json();
+  expect(before.applications[0].published_decision).toBe('undecided');
+  await page.unroute(applicationsRoute);
+
+  await dialog.getByRole('button',{name:'Reload page',exact:true}).click();
+  await expect(dialog).toBeHidden();
+  await expect(page).toHaveURL(/position=sprint-mentee/);
+  await openPublish.click();
+  await expect(phrase).toHaveValue('');
+  await expect(publish).toBeDisabled();
+  await phrase.fill('PUBLISH SPRINT MENTEE');
+  await publish.click();
+  await expect(page).toHaveURL(/message=published-all/);
+  await expect(page.getByRole('status')).toContainText('1 staged decision was published.');
+  const after = await (await request.get(`${backend}/__state`)).json();
+  expect(after.applications[0].published_decision).toBe('accepted');
+});
+
 test('reviewers can inspect responses but cannot export applications', async ({page,request}) => {
   await request.post(`${backend}/__reset`,{data:{submitted:true}});
   await login(page,'reviewer','/admin/applications');

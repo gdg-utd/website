@@ -198,6 +198,19 @@ function createBackend() {
         }
         send(Boolean(app));return;
       }
+      if(table==='rpc/publish_staged_application_decisions') {
+        if(role!=='admin'){error('Administrator required',403);return;}
+        const published = [];
+        for (const app of state.applications) {
+          if (app.opening_id !== body.target_opening_id || app.submission_state !== 'submitted' || app.published_decision !== 'undecided') continue;
+          const staged = state.events.find(event => event.application_id === app.id && event.event_type === 'decision_staged');
+          const decision = staged?.details?.decision;
+          if (decision !== 'accepted' && decision !== 'rejected') continue;
+          app.published_decision = decision;
+          published.push({application_id:app.id,decision});
+        }
+        send(published);return;
+      }
       if(table==='rpc/get_staff_application_page') {
         if(state.unexpectedStaffPage){send({applications:null,metrics:null});return;}
         const base=Array.from({length:27},(_,i)=>{
