@@ -892,6 +892,20 @@ test('portal sidebar owns email navigation and collapses across portal pages', a
   await sidebar.getByRole('link', {name:'Applications',exact:true}).click();
   await expect(page.getByRole('heading', {name:'Applications',exact:true})).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
+  if (!isMobile) {
+    const rail = page.getByRole('complementary', {name:'Portal sidebar'});
+    const collapse = rail.getByRole('button', {name:'Collapse sidebar'});
+    const expand = rail.getByRole('button', {name:'Expand sidebar'});
+    await collapse.click();
+    await page.evaluate(() => window.scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'}));
+    expect(await page.evaluate(() => scrollY > 0)).toBe(true);
+    const fillsViewportBottom = () => rail.evaluate(element => element.getBoundingClientRect().bottom >= innerHeight - 1);
+    await expect.poll(fillsViewportBottom).toBe(true);
+    await expect(expand).toBeInViewport();
+    await expand.click();
+    await expect.poll(fillsViewportBottom).toBe(true);
+    await expect(collapse).toBeInViewport();
+  }
   await page.screenshot({path:`test-results/portal-sidebar-${test.info().project.name}.png`,fullPage:true});
 });
 

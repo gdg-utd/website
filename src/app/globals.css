@@ -1498,7 +1498,8 @@ dialog.admin-drawer.admin-drawer-split { inset-inline: 0; width: 100%; }
 .portal-header > span { padding-left: 28px; border-left: 1px solid #dce1e7; color: #687078; font-size: 13px; }
 .portal-header > a:last-child { margin-left: auto; color: #596676; font-size: 12px; }
 .portal-body { display: grid; grid-template-columns: var(--portal-sidebar-width) minmax(0, 1fr); align-items: start; }
-.portal-sidebar { position: sticky; top: 0; min-height: calc(100svh - 72px); padding: 26px 14px; border-right: 1px solid #dce1e7; background: #fff; }
+.portal-sidebar { align-self: stretch; border-right: 1px solid #dce1e7; background: #fff; }
+.portal-sidebar-inner { position: sticky; top: 0; max-height: 100dvh; overflow: auto; padding: 26px 14px; }
 .portal-sidebar-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 10px 20px; }
 .portal-sidebar-heading > span { color: #7a8491; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
 .portal-sidebar-heading button { display: grid; place-items: center; flex-shrink: 0; width: 30px; height: 30px; border: 1px solid #dce1e7; border-radius: 6px; background: white; color: #596676; cursor: pointer; }
@@ -1520,7 +1521,8 @@ dialog.admin-drawer.admin-drawer-split { inset-inline: 0; width: 100%; }
   .portal-header > span { display: none; }
   .portal-header > a:last-child { font-size: 11px; }
   .portal-body { grid-template-columns: minmax(0, 1fr); }
-  .portal-sidebar { position: static; min-height: auto; padding: 12px 20px; border-right: 0; border-bottom: 1px solid #dce1e7; }
+  .portal-sidebar { border-right: 0; border-bottom: 1px solid #dce1e7; }
+  .portal-sidebar-inner { position: static; max-height: none; overflow: visible; padding: 12px 20px; }
   .portal-sidebar-heading { padding: 0; }
   .portal-sidebar nav { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
   .portal-sidebar nav a { padding: 10px 12px; }
