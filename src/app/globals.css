@@ -581,7 +581,7 @@ img { display: block; }
 .dashboard-application-meta p, .dashboard-application-meta time { margin: 0; color: #626a72; font-size: 11px; }
 .application-status { padding: 6px 9px; background: #eef2f7; color: #515860; font-size: 10px; font-weight: 750; letter-spacing: .05em; text-transform: uppercase; }
 .application-status-accepted { background: #e6f4ea; color: #137333; }
-.application-status-selected { background: #e8f0fe; color: #174ea6; }
+.application-status-selected { background: #137333; color: #fff; }
 .application-status-not-selected { background: #fce8e6; color: #a50e0e; }
 .application-status-submitted { background: #e8f0fe; color: #174ea6; }
 .dashboard-application > a { justify-self: end; color: var(--blue-dark); font-size: 13px; font-weight: 650; }
@@ -830,7 +830,7 @@ img { display: block; }
 .admin-decision-accepted { background: #e6f4ea; color: #137333; }
 .admin-decision-rejected { background: #fce8e6; color: #a50e0e; }
 .admin-decision-undecided { background: #e8f0fe; color: #174ea6; }
-.admin-decision-selected { background: #e8f0fe; color: #174ea6; }
+.admin-decision-selected { background: #137333; color: #fff; }
 .admin-decision-confirmed { background: #e6f4ea; color: #137333; }
 .admin-decision-awaiting-rsvp { background: #fef7e0; color: #8d5d00; }
 .admin-decision-released, .admin-decision-expired { background: #fce8e6; color: #a50e0e; }
