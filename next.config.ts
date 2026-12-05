@@ -3,6 +3,7 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   experimental: {
+    agentUpgrade: "security",
     // Leave room for multipart overhead on a 4 MiB résumé upload.
     serverActions: { bodySizeLimit: 4_300_000 },
   },
