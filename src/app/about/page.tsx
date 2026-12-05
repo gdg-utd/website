@@ -47,16 +47,15 @@ export default function AboutPage() {
               Google Developer Groups on Campus at The University of Texas at Dallas (GDG UTD) brings students together through technical events, collaborative projects, and opportunities to learn from one another. The chapter was previously known as Google Developer Student Club (GDSC UTD).
             </p>
           </div>
-          <div className="about-page-art">
-            <span aria-hidden="true" />
-            <Image
-              src="/illustrations/apply-workflow.svg"
-              alt="A hand-drawn illustration of a person arranging a project workflow"
-              width={784}
-              height={725}
-              loading="eager"
-            />
-          </div>
+          <Image
+            className="about-page-photo"
+            src="/pictures/about-classroom.webp"
+            alt="GDG UTDallas students posing together in a UT Dallas classroom"
+            width={1800}
+            height={1080}
+            sizes="(max-width: 720px) calc(100vw - 32px), (max-width: 960px) min(700px, calc(100vw - 48px)), (max-width: 1228px) calc(56vw - 67px), 620px"
+            loading="eager"
+          />
         </section>
 
         <section className="about-mission">

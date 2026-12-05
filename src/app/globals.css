@@ -224,12 +224,10 @@ img { display: block; }
 .subpage-content > p:not(.section-label) { margin: 28px 0 0; color: #6c7278; font-size: 17px; }
 
 .about-page, .apply-page { min-height: 100vh; overflow: hidden; background: #fff; }
-.about-page-hero { min-height: min(740px, calc(100svh - 78px)); padding-block: 72px; display: grid; grid-template-columns: .95fr 1.05fr; gap: 90px; align-items: center; }
+.about-page-hero { min-height: min(740px, calc(100svh - 78px)); padding-block: 72px; display: grid; grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); gap: 72px; align-items: center; }
 .about-page-copy h1, .apply-hero h1 { margin: 0; font-size: clamp(3.8rem, 6vw, 5.8rem); line-height: .96; letter-spacing: -.064em; font-weight: 680; }
 .about-page-copy > p:not(.section-label), .apply-hero-copy > p:not(.section-label) { max-width: 620px; margin: 29px 0 0; color: #5d646b; font-size: 18px; line-height: 1.72; }
-.about-page-art { position: relative; min-width: 0; }
-.about-page-art > span { position: absolute; inset: 6% -4% 4% 9%; background-image: linear-gradient(#dfe9f8 1px, transparent 1px), linear-gradient(90deg, #dfe9f8 1px, transparent 1px); background-size: 29px 29px; mask-image: radial-gradient(circle at center, #000 25%, transparent 72%); }
-.about-page-art img { position: relative; width: 100%; height: auto; }
+.about-page-photo { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 16px 40px rgba(32,33,36,.12); }
 .about-mission { padding-block: 125px; border-block: 1px solid #dce5f1; background: #f7faff; }
 .about-mission-layout { display: grid; grid-template-columns: 1fr .88fr; gap: 120px; align-items: start; }
 .about-mission h2, .about-page-heading h2, .advisor-heading h2, .apply-section-heading h2 { margin: 0; font-size: clamp(2.7rem, 4.4vw, 4.2rem); line-height: 1.04; letter-spacing: -.055em; font-weight: 670; }
@@ -1043,7 +1041,8 @@ img { display: block; }
   .team-teaser { gap: 60px; }
   .footer-main { grid-template-columns: .8fr 1.2fr; gap: 50px; }
   .about-page-hero, .apply-hero { min-height: 0; padding-block: 90px; grid-template-columns: 1fr; gap: 60px; }
-  .about-page-art, .apply-hero-art { width: min(700px, 88%); margin-inline: auto; }
+  .about-page-photo { max-width: 700px; margin-inline: auto; }
+  .apply-hero-art { width: min(700px, 88%); margin-inline: auto; }
   .about-mission-layout { grid-template-columns: 1fr; gap: 48px; }
   .about-program-grid { grid-template-columns: 1fr; }
   .about-program-card { min-height: 235px; }
@@ -1223,7 +1222,7 @@ img { display: block; }
   .about-page-hero, .apply-hero { width: calc(100% - 32px); padding-block: 70px 80px; gap: 48px; }
   .about-page-copy h1, .apply-hero h1 { font-size: clamp(3rem, 13vw, 3.8rem); }
   .about-page-copy > p:not(.section-label), .apply-hero-copy > p:not(.section-label) { font-size: 16px; }
-  .about-page-art, .apply-hero-art { width: 100%; }
+  .apply-hero-art { width: 100%; }
   .about-mission, .about-programs-page, .advisor-section, .application-choices { padding-block: 88px; }
   .about-mission h2, .about-page-heading h2, .advisor-heading h2, .apply-section-heading h2 { font-size: 2.6rem; }
   .about-program-links { align-items: flex-start; flex-direction: column; gap: 18px; }
